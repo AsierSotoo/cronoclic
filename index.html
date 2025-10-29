@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>CronoClick</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- 🔹 LOGIN -->
+  <section id="pantalla-login" class="pantalla activa">
+    <div class="contenedor">
+      <img src="recursos/img/logo.png" alt="CronoClick" class="logo" />
+      <h2 class="frase">30 SEGUNDOS · UN RETO</h2>
+
+    <form id="formulario-login" novalidate>
+        <label class="campo">
+            <input id="usuario" name="usuario" type="text"
+                placeholder="Usuario" autocomplete="username"
+                required minlength="3" maxlength="16"
+                pattern="[A-Za-z0-9_]{3,16}" />
+        </label>
+        <label class="campo">
+            <input id="contrasena" name="contrasena" type="password"
+                placeholder="Contraseña" autocomplete="current-password"
+                required minlength="6" maxlength="24" />
+        </label>
+        <button id="boton-entrar" class="boton boton-principal" type="submit">ENTRAR</button>
+    </form>
+
+    <p id="mensaje-login" class="mensaje oculto" aria-live="polite"></p>
+
+    </div>
+  </section>
+
+  <!-- 🔹 BIENVENIDA -->
+  <section id="pantalla-bienvenida" class="pantalla">
+    <div class="contenedor">
+      <img src="recursos/img/logo.png" alt="CronoClick" class="logo" />
+      <h1>¡Bienvenido a CronoClic!</h1>
+
+      <div class="panel">
+        <h3>INSTRUCCIONES:</h3>
+        <p>Golpea los objetivos antes de que desaparezcan. Cada acierto suma puntos. ¡No pierdas el ritmo!</p>
+      </div>
+
+      <div class="niveles">
+        <p>Selecciona tu nivel de dificultad:</p>
+        <div class="grupo-niveles" role="group" aria-label="Niveles">
+          <button class="nivel" data-nivel="facil">Principiante</button>
+          <button class="nivel" data-nivel="intermedio">Intermedio</button>
+          <button class="nivel" data-nivel="avanzado">Avanzado</button>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button id="boton-volver-login" class="boton boton-secundario">Atrás</button>
+        <button id="boton-comenzar" class="boton boton-principal">COMENZAR PARTIDA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 JUEGO -->
+  <section id="pantalla-juego" class="pantalla">
+    <header class="hud">
+      <div class="hud-item">
+        <div id="tiempo-restante" class="hud-valor">30</div>
+        <div class="hud-etiqueta">TIEMPO</div>
+      </div>
+
+      <img src="recursos/img/logo.png" alt="CronoClick" class="hud-logo" />
+
+      <div class="hud-item">
+        <div id="puntuacion" class="hud-valor">0</div>
+        <div class="hud-etiqueta">PUNTUACIÓN</div>
+        <div id="nivel-actual" class="hud-sub">Nivel —</div>
+      </div>
+    </header>
+
+    <div class="zona-juego">
+      
+      <div class="placeholder">Zona de juego</div>
+    </div>
+
+    <footer class="controles">
+      <button id="boton-salir" class="boton boton-secundario">Salir</button>
+      <button id="boton-pausa" class="boton boton-principal">Pausar</button>
+    </footer>
+  </section>
+
+  <!-- 🔹 RESULTADOS -->
+  <section id="pantalla-resultados" class="pantalla">
+    <div class="contenedor">
+      <img src="recursos/img/logo.png" alt="CronoClick" class="logo" />
+      <h2 id="titulo-resultado" class="resultado-titulo">¡Has terminado!</h2>
+
+      <div class="panel centrado">
+        <p><strong>Puntuación:</strong> <span id="resultado-puntuacion">0</span></p>
+        <p><strong>Nivel:</strong> <span id="resultado-nivel">—</span></p>
+        <p><strong>Meta:</strong> <span id="resultado-meta">—</span></p>
+      </div>
+
+      <div class="acciones">
+        <button id="boton-reintentar" class="boton boton-secundario">Reintentar</button>
+        <button id="boton-ir-login" class="boton boton-principal">Salir al login</button>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

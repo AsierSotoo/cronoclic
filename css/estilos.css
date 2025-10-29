@@ -1,0 +1,352 @@
+
+/* Paleta y tipografía base */
+:root{
+  --bg: #0D0D0D;         /* Negro carbón */
+  --white: #FFFFFF;
+  --gray: #A9A9A9;
+  --blue: #00C2FF;       /* Azul neón */
+  --blue-bright: #00E6FF;
+  --red: #FF003C;        /* Rojo eléctrico */
+  --panel: #1F2A38;      /* Gris azulado */
+  --radius: 14px;
+  --shadow-blue: 0 0 12px rgba(0, 194, 255, .35);
+  --shadow-red: 0 0 14px rgba(255, 0, 60, .5);
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  display: flex;
+}
+
+/* ====== Layout de pantallas ====== */
+.pantalla{
+  display: none;
+  place-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px;
+}
+.pantalla.activa{ display: grid; }
+
+.contenedor{
+  width: min(520px, 92%);
+  margin: auto;
+  text-align: center;
+}
+
+.logo{
+  width: 400px;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+/* ====== Tipografías y textos ====== */
+h1,h2,h3{ margin: 0 0 10px; }
+.frase{
+  color: var(--blue);
+  letter-spacing: 2px;
+  margin-top: 0;
+  margin-bottom: 28px;
+}
+
+/* ====== Formularios (login) ====== */
+.campo{ display: block; margin: 12px 0; }
+.campo input{
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: #0F1520;
+  border: 2px solid rgba(0, 194, 255, .6);
+  color: var(--white);
+  outline: none;
+  transition: .2s;
+}
+.campo input::placeholder{ color: #7faac1; }
+.campo input:focus{
+  border-color: var(--blue-bright);
+  box-shadow: var(--shadow-blue);
+}
+
+/* Mensajes */
+.mensaje{
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--red);
+  color: #ff9aa8;
+  background: rgba(255,0,60,.05);
+}
+.oculto{ display: none; }
+
+/* ====== Botones ====== */
+.boton{
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius);
+  padding: 14px 22px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: .3px;
+  transition: .2s;
+}
+.boton-principal{
+  background: var(--red);
+  color: #fff;
+}
+.boton-principal:hover{
+  filter: brightness(1.07);
+  box-shadow: var(--shadow-red);
+}
+.boton-secundario{
+  background: transparent;
+  color: #A9C7DB;
+  border: 2px solid rgba(0, 194, 255, .55);
+}
+.boton-secundario:hover{
+  border-color: var(--blue-bright);
+  box-shadow: var(--shadow-blue);
+}
+
+.acciones{
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+/* ====== Paneles / tarjetas ====== */
+.panel{
+  border: 2px solid rgba(0, 194, 255, .6);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: rgba(31, 42, 56, .25);
+  color: var(--gray);
+  text-align: center;
+}
+.panel.centrado{ text-align: center; }
+
+/* ====== Bienvenida: niveles ====== */
+.niveles{ margin: 18px 0; }
+.grupo-niveles{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.nivel{
+  border: 2px solid rgba(0, 194, 255, .6);
+  background: transparent;
+  color: #cde9f7;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: .2s;
+}
+.nivel:hover,
+.nivel.activo{
+  border-color: var(--blue-bright);
+  box-shadow: var(--shadow-blue);
+}
+/* Mejora visual para el nivel activo */
+.nivel.activo{
+  background: rgba(0,194,255,.15);
+  font-weight: 600;
+}
+
+/* ====== HUD del juego ====== */
+.hud{
+  width: min(900px, 92%);
+  margin: 20px auto 16px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.hud-logo{ height: 300px; justify-self: center; }
+.hud-item{ justify-self: start; }
+.hud-item:last-child{ justify-self: end; text-align: right; }
+.hud-valor{
+  font-size: 46px;
+  font-weight: 800;
+  color: #c8eaff;
+  line-height: 1;
+}
+.hud-etiqueta{
+  color: #88bde0;
+  letter-spacing: 1px;
+}
+.hud-sub{ color: #6fbce0; margin-top: 4px; }
+
+.placeholder{ color: #2e4155; }
+
+/* ====== Controles del juego (footer) ====== */
+.controles{
+  width: min(900px, 92%);
+  margin: 18px auto 0;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+/* ====== Resultados ====== */
+.resultado-titulo{
+  margin: 8px 0 16px;
+  color: var(--white);
+}
+
+/* Estados visuales de resultados (gana/pierde) */
+#pantalla-resultados{ position: relative; overflow: hidden; }
+
+#pantalla-resultados.gana .resultado-titulo{
+  color: #7CFFB2;
+  text-shadow: 0 0 12px rgba(124,255,178,.45), 0 0 28px rgba(0,194,255,.35);
+}
+#pantalla-resultados.pierde .resultado-titulo{
+  color: var(--red);
+  text-shadow: 0 0 10px rgba(255,0,60,.55);
+}
+
+/* Capas de efectos */
+.fx-confeti,
+.fx-derrota{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- CONFETI (gana) ---------- 
+#pantalla-resultados.gana .fx-confeti{ opacity: 1; }
+
+#pantalla-resultados.gana .fx-confeti::before,
+#pantalla-resultados.gana .fx-confeti::after{
+  content: "🎉";
+  position: absolute;
+  left: 0; right: 0;
+  font-size: 28px;
+  top: -12%;
+  animation: confetiFall 2600ms linear infinite;
+  text-shadow:
+    -40vw  -10vh,  -20vw -22vh,   0vw -18vh,  20vw -30vh,  40vw -12vh,
+    -35vw  -40vh,  -15vw -55vh,   5vw -48vh,  25vw -62vh,  45vw -44vh,
+    -42vw  -75vh,  -22vw -88vh,  -2vw -80vh,  18vw -95vh,  38vw -70vh;
+  transform: translateY(0);
+}
+#pantalla-resultados.gana .fx-confeti::after{
+  font-size: 22px;
+  animation-duration: 3000ms;
+  animation-delay: 150ms;
+  text-shadow:
+    -30vw  -20vh, -10vw -36vh, 10vw -32vh, 30vw -46vh, 50vw -28vh,
+    -28vw  -68vh, -8vw  -82vh, 12vw -76vh, 32vw -96vh, 52vw -78vh;
+}
+
+@keyframes confetiFall{
+  0%   { transform: translateY(0) rotate(0deg);   opacity: .95; }
+  100% { transform: translateY(120%) rotate(360deg); opacity: 1; }
+}
+*/
+/* ---------- DERROTA (pierde) ---------- */
+#pantalla-resultados.pierde .fx-derrota{
+  animation: derrotaPulse 1200ms ease-in-out infinite;
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgba(255,0,60,.12) 0%, rgba(255,0,60,.08) 40%, rgba(255,0,60,0) 70%),
+    radial-gradient(120% 80% at 50% 120%, rgba(255,0,60,.25) 0%, rgba(255,0,60,0) 60%);
+  filter: saturate(1.05);
+}
+#pantalla-resultados.pierde .contenedor{
+  animation: shake 520ms cubic-bezier(.36,.07,.19,.97) both;
+}
+#pantalla-resultados.pierde{
+  filter: grayscale(.08) contrast(1.02);
+}
+
+@keyframes derrotaPulse{
+  0%,100% { box-shadow: inset 0 0 0 0 rgba(255,0,60,.0); }
+  50%     { box-shadow: inset 0 0 0 6px rgba(255,0,60,.25); }
+}
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-3px, 0, 0); }
+  40%, 60% { transform: translate3d(3px, 0, 0); }
+}
+
+/* ====== Responsivo básico ====== */
+@media (max-width: 520px){
+  .hud-valor{ font-size: 38px; }
+  .hud-logo{ height: 56px; }
+  .zona-juego{ height: 320px; }
+}
+
+/* Foco visible para teclado */
+.boton:focus-visible,
+.campo input:focus-visible,
+.nivel:focus-visible{
+  outline: 3px solid rgba(0, 230, 255, .6);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; }
+}
+
+/* ====== Zona de juego ====== */
+.zona-juego{
+  width: min(1000px, 92%);
+  height: 450px;
+  margin: 0 auto;
+  border-radius: 18px;
+  border: 2px solid rgba(0, 194, 255, .6);
+  display: grid;
+  place-items: center;
+}
+.zona-juego{
+  position: relative;    
+  overflow: hidden;       
+  user-select: none;      
+}
+
+/* El “objetivo” que aparece y desaparece */
+.objetivo{
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 194, 255, .6);
+  background: radial-gradient(circle at 30% 30%, #00e6ff 0%, #00c2ff 40%, #1f2a38 75%);
+  box-shadow: 0 0 12px rgba(0,194,255,.35);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: transform .08s ease, opacity .15s ease;
+}
+.objetivo:active{
+  transform: scale(.95);
+}
+
+/* Hover visual  */
+.objetivo.hover{
+  transform: scale(1.12);
+  box-shadow: 0 0 18px rgba(0,194,255,.55);
+}
+
+/* Efecto “hit”  */
+.objetivo.hit{
+  transform: scale(.85);
+  filter: brightness(1.25) contrast(1.05);
+  opacity: .92;
+}
+
+/* Feedback cuando fallas clicando el fondo de la zona de juego */
+.zona-juego.fallo{
+  animation: falloFlash 260ms ease;
+}
+@keyframes falloFlash{
+  0%   { border-color: rgba(0, 194, 255, .6); box-shadow: none; }
+  45%  { border-color: rgba(255, 0, 60, .85); box-shadow: 0 0 0 4px rgba(255,0,60,.45) inset; }
+  100% { border-color: rgba(0, 194, 255, .6); box-shadow: none; }
+}
