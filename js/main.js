@@ -217,7 +217,7 @@ function iniciarPartida() {
   // Pantalla
   mostrarPantalla("juego");
 
-  // Arrancar mecánicas (simula el "load" de la interfaz de juego)
+  // Arrancar mecánicas )
   iniciarTemporizador();
   iniciarSpawn();
 }
